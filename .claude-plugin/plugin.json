@@ -1,0 +1,9 @@
+{
+  "name": "claude-cert-prep",
+  "displayName": "Claude Certification Prep",
+  "description": "Study coach for the Claude Certified Architect - Foundations (CCA-F) exam: topic lessons, exam-realistic practice questions, progress tracking, and mock exams.",
+  "version": "0.1.0",
+  "author": { "name": "Edward Honour", "email": "edward.honour@gmail.com" },
+  "license": "MIT",
+  "keywords": ["certification", "cca-f", "exam-prep", "quiz", "anthropic"]
+}
