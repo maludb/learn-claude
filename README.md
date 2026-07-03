@@ -1,4 +1,4 @@
-# claude-cert-prep
+# learn-claude
 
 A study coach for the Anthropic **Claude Certified Architect – Foundations (CCA-F)** exam that runs inside Claude Code. It teaches the 30 official exam topics, drills you with exam-style multiple-choice questions, tracks your accuracy per topic, and runs full-length timed mock exams — all from your terminal, with your progress stored as plain markdown files you own.
 
