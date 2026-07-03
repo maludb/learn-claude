@@ -55,8 +55,8 @@ Read the topic file `${CLAUDE_PLUGIN_ROOT}/content/topics/<id>-*.md`. Present th
 ## Step 4 — Drill (5 questions)
 
 1. Load `${CLAUDE_PLUGIN_ROOT}/content/bank/domain-<n>.md` (n = this topic's domain) and extract this topic's question blocks — headers of the form `### Q <topic>-qNN`, each with a stem, options A–D, answer, and explanation.
-2. Cross-check `history.md`: a question counts as already asked if its ID appears on any line. Prefer unasked questions.
-3. If fewer than 5 unasked bank questions remain (or the bank file is missing entirely), generate the shortfall yourself: write a scenario-grounded stem set in one of this topic's official scenarios (see the topic file's `scenarios` frontmatter and the scenario names used in the bank), 4 options, same difficulty band as the bank. Build the three distractors from these archetypes: (a) plausible but documented anti-pattern, (b) right idea applied at the wrong layer, (c) works but violates a stated constraint. Give generated questions IDs `<topic>-gNN` (g = generated), numbering them so they do not collide with IDs already in history.
+2. Cross-check `history.md`: a question counts as already asked if its ID appears on any line. Skip already-asked questions; use only unasked ones.
+3. If fewer than 5 unasked bank questions remain (or the bank file is missing entirely), generate the shortfall yourself: write a scenario-grounded stem set in one of this topic's official scenarios — resolve the topic file's numeric `scenarios` frontmatter via the legend in `${CLAUDE_PLUGIN_ROOT}/content/scenarios.md` — 4 options, same difficulty band as the bank. Build the three distractors from these archetypes: (a) plausible but documented anti-pattern, (b) right idea applied at the wrong layer, (c) works but violates a stated constraint. Give generated questions IDs `<topic>-gNN` (g = generated), numbering them so they do not collide with IDs already in history.
 4. Ask ONE question at a time using the AskUserQuestion tool:
    - question text = the stem
    - exactly 4 options, each labeled with its full text prefixed "A) ", "B) ", "C) ", "D) "
@@ -66,7 +66,7 @@ Read the topic file `${CLAUDE_PLUGIN_ROOT}/content/topics/<id>-*.md`. Present th
 
 Mid-quiz edge cases:
 - If the user says "skip" or asks a side question, answer briefly, then re-ask the same question. A skipped question they never answer does not count as asked.
-- If the user quits mid-session, go to Step 5 immediately and record only the questions actually answered (Asked/Correct reflect the real count, not 5).
+- If the user quits mid-session, go to Step 5 immediately and record only the questions actually answered (Asked/Correct reflect the real count, not 5). If they answered zero questions, leave `progress.md` untouched and append nothing to history.
 
 ## Step 5 — Record and close
 
