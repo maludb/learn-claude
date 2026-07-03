@@ -19,7 +19,7 @@ STAMP="$CLAUDE_PLUGIN_DATA/last-greeted"
 printf '%s\n' "$TODAY" > "$STAMP" 2>/dev/null || exit 0
 
 # Build the stats line from progress.md if present.
-STATS="New student — no sessions yet."
+STATS="New student — no sessions yet"
 if [ -f "$CLAUDE_PLUGIN_DATA/progress.md" ]; then
   LINE=$(grep -m1 'Total answered:' "$CLAUDE_PLUGIN_DATA/progress.md" 2>/dev/null)
   [ -n "$LINE" ] && STATS="$LINE"
