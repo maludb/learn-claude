@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/session-start.sh" }
+    ]
+  }
+}
