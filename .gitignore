@@ -1,3 +1,4 @@
 research/
 .DS_Store
 docs/claude-log/
+__pycache__/
