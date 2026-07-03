@@ -55,7 +55,7 @@ Read the topic file `${CLAUDE_PLUGIN_ROOT}/content/topics/<id>-*.md`. Present th
 ## Step 4 — Drill (5 questions)
 
 1. Load `${CLAUDE_PLUGIN_ROOT}/content/bank/domain-<n>.md` (n = this topic's domain) and extract this topic's question blocks — headers of the form `### Q <topic>-qNN`, each with a stem, options A–D, answer, and explanation.
-2. Cross-check `history.md`: a question counts as already asked if its ID appears on any line. Skip already-asked questions; use only unasked ones.
+2. Cross-check `history.md`: a question counts as already asked if its ID appears on any `quiz` session line. Skip already-asked questions; use only unasked ones. Lines tagged `exam-mode` do NOT retire questions from drills — re-drilling something met in a mock is good practice.
 3. If fewer than 5 unasked bank questions remain (or the bank file is missing entirely), generate the shortfall yourself: write a scenario-grounded stem set in one of this topic's official scenarios — resolve the topic file's numeric `scenarios` frontmatter via the legend in `${CLAUDE_PLUGIN_ROOT}/content/scenarios.md` — 4 options, same difficulty band as the bank. Build the three distractors from these archetypes: (a) plausible but documented anti-pattern, (b) right idea applied at the wrong layer, (c) works but violates a stated constraint. Give generated questions IDs `<topic>-gNN` (g = generated), numbering them so they do not collide with IDs already in history.
 4. Ask ONE question at a time using the AskUserQuestion tool:
    - question text = the stem
