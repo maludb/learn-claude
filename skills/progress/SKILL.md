@@ -9,7 +9,7 @@ Build the report from the user's real data files. Never invent or estimate numbe
 
 ## Step 1 — Load
 
-- Data dir: `${CLAUDE_PLUGIN_DATA}`; if unset or empty, use `~/.claude/plugins/data/claude-cert-prep`.
+- Data dir: `${CLAUDE_PLUGIN_DATA}`; if unset or empty, use `~/.claude/plugins/data/learn-claude`.
 - Read `progress.md` from the data dir. Parse the Summary line and the Topics table (columns: Topic, Domain, Seen, Asked, Correct, Accuracy, Last studied).
 - If `progress.md` is missing, or every row has Asked = 0: check `history.md` for `exam-mode` lines first — if any exist, skip to Step 6 and report only the mock-exam section (plus a note that there's no drill data yet); otherwise tell the user there is no study data yet, offer to start their first study session with the quiz skill (e.g. "quiz me"), and stop — no report.
 - Read `history.md` if present. Session lines look like `- 2026-07-02 quiz d1-01: d1-01-q01 ✓ B, d1-01-q03 ✗ A (correct: C)` — one dated line per session, one `✓`/`✗` entry per question. Mock-exam sessions use the same entry grammar with `exam-mode` in place of `quiz <topic>`: `- 2026-07-02 exam-mode: d1-01-q02 ✓ B, d4-03-q01 ✗ – (correct: C), ...` (a `–` letter means the question went unanswered; it still counts in the denominator). If the file is missing, still produce the report but skip the trend and mock-exam sections.

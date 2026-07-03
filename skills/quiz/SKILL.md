@@ -11,7 +11,7 @@ Follow these steps in order. Speak conversationally; never dump raw file content
 ## Step 0 — Resolve paths
 
 - Content (read-only): `${CLAUDE_PLUGIN_ROOT}/content/` — topic lessons in `topics/`, question banks in `bank/`.
-- User data: `${CLAUDE_PLUGIN_DATA}`. If that variable is unset or empty, use `~/.claude/plugins/data/claude-cert-prep` instead. Create the directory if it does not exist.
+- User data: `${CLAUDE_PLUGIN_DATA}`. If that variable is unset or empty, use `~/.claude/plugins/data/learn-claude` instead. Create the directory if it does not exist.
 - Progress files live in the data directory: `progress.md` and `history.md`.
 
 ## Step 1 — Load state (first run: orient and initialize)

@@ -1,9 +1,9 @@
 {
-  "name": "claude-cert-prep",
+  "name": "learn-claude",
   "owner": { "name": "Edward Honour" },
   "plugins": [
     {
-      "name": "claude-cert-prep",
+      "name": "learn-claude",
       "source": "./",
       "description": "Study coach for the Claude Certified Architect - Foundations (CCA-F) exam."
     }

@@ -1,5 +1,5 @@
 #!/bin/bash
-# SessionStart hook for claude-cert-prep: once-per-day study greeting.
+# SessionStart hook for learn-claude: once-per-day study greeting.
 # Emits hookSpecificOutput.additionalContext JSON on the first session of
 # each calendar day; stays silent otherwise. Never fails the session.
 
@@ -25,7 +25,7 @@ if [ -f "$CLAUDE_PLUGIN_DATA/progress.md" ]; then
   [ -n "$LINE" ] && STATS="$LINE"
 fi
 
-CONTEXT="The claude-cert-prep plugin is installed and this is the user's first session today. Open your reply by asking: \"Would you like to work on becoming Claude Certified today?\" and mention their stats: ${STATS}. If the user declines or their message is about unrelated work, drop the subject immediately and proceed with their actual request."
+CONTEXT="The learn-claude plugin is installed and this is the user's first session today. Open your reply by asking: \"Would you like to work on becoming Claude Certified today?\" and mention their stats: ${STATS}. If the user declines or their message is about unrelated work, drop the subject immediately and proceed with their actual request."
 
 if command -v jq >/dev/null 2>&1; then
   jq -cn --arg ctx "$CONTEXT" \

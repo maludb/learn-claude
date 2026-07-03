@@ -29,14 +29,14 @@ From the GitHub marketplace (this repo doubles as its own marketplace):
 
 ```
 /plugin marketplace add maludb/learn-claude
-/plugin install claude-cert-prep@claude-cert-prep
+/plugin install learn-claude@learn-claude
 ```
 
 For development, install from a local clone instead:
 
 ```
-/plugin marketplace add /path/to/claude-cert-prep
-/plugin install claude-cert-prep@claude-cert-prep
+/plugin marketplace add /path/to/learn-claude
+/plugin install learn-claude@learn-claude
 ```
 
 ## Usage
@@ -45,13 +45,13 @@ Three skills. Each triggers on natural language or an explicit slash command:
 
 | Skill | Slash command | Natural-language triggers | What it does |
 |---|---|---|---|
-| Quiz | `/claude-cert-prep:quiz [topic]` | "quiz me", "help me prepare for the Claude certification exam", "let's study MCP" | Teaches one topic, then drills 5 exam-style A–D questions and records results |
-| Progress | `/claude-cert-prep:progress` | "how am I doing", "am I ready for the exam" | Readiness report: coverage, per-domain accuracy, weakest topics, what to study next |
-| Mock exam | `/claude-cert-prep:mock-exam [count]` | "mock exam", "test me like the real exam" | 60-question timed simulation — no feedback until the end, scaled score like the real thing |
+| Quiz | `/learn-claude:quiz [topic]` | "quiz me", "help me prepare for the Claude certification exam", "let's study MCP" | Teaches one topic, then drills 5 exam-style A–D questions and records results |
+| Progress | `/learn-claude:progress` | "how am I doing", "am I ready for the exam" | Readiness report: coverage, per-domain accuracy, weakest topics, what to study next |
+| Mock exam | `/learn-claude:mock-exam [count]` | "mock exam", "test me like the real exam" | 60-question timed simulation — no feedback until the end, scaled score like the real thing |
 
 Once per calendar day, the first Claude Code session greets you with *"Would you like to work on becoming Claude Certified today?"* Say no and it drops the subject — the greeting fires at most once a day and declining is respected.
 
-Progress lives in `${CLAUDE_PLUGIN_DATA}` (typically `~/.claude/plugins/data/claude-cert-prep/`) as `progress.md` and `history.md`. They are human-readable markdown: inspect them, edit them, or delete them to reset — they are yours.
+Progress lives in `${CLAUDE_PLUGIN_DATA}` (typically `~/.claude/plugins/data/learn-claude/`) as `progress.md` and `history.md`. They are human-readable markdown: inspect them, edit them, or delete them to reset — they are yours.
 
 ## About the exam
 

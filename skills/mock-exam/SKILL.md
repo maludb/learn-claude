@@ -11,7 +11,7 @@ Simulate the real exam. Unlike the quiz skill: no teaching, no feedback until th
 ## Step 0 — Setup
 
 - Content (read-only): `${CLAUDE_PLUGIN_ROOT}/content/` — question banks in `bank/`, scenario legend in `scenarios.md`.
-- User data: `${CLAUDE_PLUGIN_DATA}`. If that variable is unset or empty, use `~/.claude/plugins/data/claude-cert-prep` instead. Create the directory if it does not exist. The only file this skill touches is `history.md` there. Do NOT touch `progress.md` at all — mock stats stay separate from drill stats by design (the progress skill reports them separately).
+- User data: `${CLAUDE_PLUGIN_DATA}`. If that variable is unset or empty, use `~/.claude/plugins/data/learn-claude` instead. Create the directory if it does not exist. The only file this skill touches is `history.md` there. Do NOT touch `progress.md` at all — mock stats stay separate from drill stats by design (the progress skill reports them separately).
 - Question count: from the skill argument if given, else 60. If the count is under 5, suggest quiz mode instead (a mock that small tells them nothing), but comply if they insist.
 - Record the start time by running the `date` command. Tell the user: the real exam allows 120 minutes for 60 questions (for a custom count N, the proportional reference is N × 2 minutes). Timing is informational only — NEVER cut them off or rush them mid-exam.
 
