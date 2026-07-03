@@ -31,9 +31,9 @@ if command -v jq >/dev/null 2>&1; then
   jq -cn --arg ctx "$CONTEXT" \
     '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $ctx}}'
 else
-  # Fallback: sanitize (strip double quotes, backslashes, control chars) so the
-  # hand-built JSON stays valid even with odd progress.md content.
-  SAFE=$(printf '%s' "$CONTEXT" | tr -d '"\\' | tr -d '\000-\037')
+  # Fallback: JSON-escape backslashes then quotes (order matters), drop control
+  # chars — keeps the scripted wording intact even with odd progress.md content.
+  SAFE=$(printf '%s' "$CONTEXT" | LC_ALL=C sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\000-\037')
   printf '{"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "%s"}}\n' "$SAFE"
 fi
 
