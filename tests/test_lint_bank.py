@@ -85,6 +85,26 @@ assert errors, "out-of-order options should produce errors"
 assert any("option" in e.lower() for e in errors), \
     "expected an error mentioning 'option', got: %r" % errors
 
+# 9b. Trailing extra option E after A-D -> error
+trailing_e = GOOD.replace(
+    "- D) The last tool result is empty",
+    "- D) The last tool result is empty\n- E) A fifth bogus option",
+)
+errors = lint_text(trailing_e, KNOWN_TOPICS)
+assert errors, "5 options (A-E) should produce errors"
+assert any("option" in e.lower() for e in errors), \
+    "expected an error mentioning 'option', got: %r" % errors
+
+# 9c. Extra option E interleaved before D (A,B,C,E,D) -> error
+interleaved_e = GOOD.replace(
+    "- D) The last tool result is empty",
+    "- E) A bogus option out of nowhere\n- D) The last tool result is empty",
+)
+errors = lint_text(interleaved_e, KNOWN_TOPICS)
+assert errors, "options A,B,C,E,D should produce errors"
+assert any("option" in e.lower() for e in errors), \
+    "expected an error mentioning 'option', got: %r" % errors
+
 # 10. Two Answer lines -> error (exactly one required)
 double_answer = GOOD.replace("**Answer:** B", "**Answer:** B\n**Answer:** C")
 errors = lint_text(double_answer, KNOWN_TOPICS)

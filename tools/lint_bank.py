@@ -11,7 +11,7 @@ import pathlib
 
 QUESTION_HEADER = "### Q "
 ID_RE = re.compile(r"d[1-5]-\d{2}-q\d{2}")
-OPTION_RE = re.compile(r"^- ([A-D])\)")
+OPTION_RE = re.compile(r"^- ([A-Z])\)")
 ANSWER_RE = re.compile(r"^\*\*Answer:\*\*\s*(.*)$")
 EXPLANATION_MARKER = "**Explanation:**"
 STEM_MARKER = "**Stem:**"
